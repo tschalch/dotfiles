@@ -10,15 +10,30 @@
 
 # hlsearch on (H) or off (h):
 ~h
+# Last Search Pattern:
+~MSle0~/REDI
+
 # Command Line History (newest to oldest):
 :q
-|2,0,1772105685,,"q"
+|2,0,1773762470,,"q"
 :wq
-|2,0,1772105147,,"wq"
+|2,0,1773211516,,"wq"
+:w
+|2,0,1772559802,,"w"
 :tabnew .aliases
 |2,0,1772105129,,"tabnew .aliases"
 
 # Search String History (newest to oldest):
+?/REDI
+|2,1,1772110569,47,"REDI"
+?/log
+|2,1,1772110010,47,"log"
+?/loca
+|2,1,1772109780,47,"loca"
+?/output_manager
+|2,1,1772107091,47,"output_manager"
+?/apex
+|2,1,1772106501,47,"apex"
 
 # Expression History (newest to oldest):
 
@@ -27,254 +42,492 @@
 # Debug Line History (newest to oldest):
 
 # Registers:
-""1	LINE	0
-	alias config='/usr/bin/git --git-dir=/home/ts332/.cfg/ --work-tree=/home/ts332'
-|3,1,1,1,1,0,1772105092,"alias config='/usr/bin/git --git-dir=/home/ts332/.cfg/ --work-tree=/home/ts332'"
+"0	CHAR	0
+	cd /local/ref-app && /opt/php82/bin/php artisan 
+|3,0,0,0,1,0,1773211499,"cd /local/ref-app && /opt/php82/bin/php artisan "
+"1	LINE	0
+	  SetEnvIf Request_URI "^/storage/" AllowIP
+|3,0,1,1,1,0,1772559804,"  SetEnvIf Request_URI \"^/storage/\" AllowIP"
 "2	LINE	0
-	if [ -f ~/.bashrc ]; then
-		. ~/.bashrc
-	fi
-|3,0,2,1,3,0,1772099840,"if [ -f ~/.bashrc ]; then","	. ~/.bashrc","fi"
+	<VirtualHost *:8888>
+	  ServerName apex.le.ac.uk
+	  LogLevel debug
+	  ErrorLog /local/apache2/log/ref-app_error.log
+	  CustomLog /local/apache2/log/ref-app_access.log "%h %l %u %t \"%r\" %>s \"%{X-Forwarded-For}i\" \"%{AllowIP}e\""
+	  DocumentRoot /local/ref-app/public
+	  <Directory "/local/ref-app">
+	    Options Indexes FollowSymLinks
+	    AllowOverride All
+	    Require all granted
+	  </Directory>
+	  SetEnvIF X-FORWARDED-FOR "143.210" AllowIP
+	
+	  # For /review-submission (and subpaths): always allow
+	  <LocationMatch "^/review-submission(/|$)">
+	    Require all granted
+	  </LocationMatch>
+	
+	  # For everything else: require AllowIP
+	  <LocationMatch "^/">
+	    <RequireAll>
+	      Require all granted
+	      Require env AllowIP
+	    </RequireAll>
+	  </LocationMatch>
+	</VirtualHost>
+|3,0,2,1,26,0,1772559537,"<VirtualHost *:8888>","  ServerName apex.le.ac.uk","  LogLevel debug","  ErrorLog /local/apache2/log/ref-app_error.log","  CustomLog /local/apache2/log/ref-app_access.log \"%h %l %u %t \\\"%r\\\" %>s \\\"%{X-Forwarded-For}i\\\" \\\"%{AllowIP}e\\\"\"","  DocumentRoot /local/ref-app/public","  <Directory \"/local/ref-app\">","    Options Indexes FollowSymLinks","    AllowOverride All","    Require all granted","  </Directory>",>48
+|<"  SetEnvIF X-FORWARDED-FOR \"143.210\" AllowIP","","  # For /review-submission (and subpaths): always allow","  <LocationMatch \"^/review-submission(/|$)\">","    Require all granted","  </LocationMatch>","","  # For everything else: require AllowIP","  <LocationMatch \"^/\">","    <RequireAll>","      Require all granted","      Require env AllowIP","    </RequireAll>","  </LocationMatch>","</VirtualHost>"
+"3	LINE	0
+	      Require all granted
+|3,0,3,1,1,0,1772559092,"      Require all granted"
+"4	LINE	0
+	  <Location "/">
+	    Require all granted
+	  </Location>
+|3,0,4,1,3,0,1772559056,"  <Location \"/\">","    Require all granted","  </Location>"
+"5	LINE	0
+	  <Location "/">
+	    #Require all granted
+	    Require all granted 
+	  </Location>
+	  <LocationMatch "^/(?!review-submission(/|$))">
+	    Require env AllowIP 
+	  </LocationMatch>
+	  <LocationMatch "^/review-submission(/|$)">
+	    Require all granted
+	  </LocationMatch>
+|3,0,5,1,10,0,1772558952,"  <Location \"/\">","    #Require all granted","    Require all granted ","  </Location>","  <LocationMatch \"^/(?!review-submission(/|$))\">","    Require env AllowIP ","  </LocationMatch>","  <LocationMatch \"^/review-submission(/|$)\">","    Require all granted","  </LocationMatch>"
+"6	LINE	0
+	  <LocationMatch "^/review-submission">
+	    Require all granted
+	  </LocationMatch>
+|3,0,6,1,3,0,1772558276,"  <LocationMatch \"^/review-submission\">","    Require all granted","  </LocationMatch>"
+"7	LINE	0
+	    #Require all granted
+|3,0,7,1,1,0,1772557873,"    #Require all granted"
+"8	LINE	0
+	  <LocationMatch "^/review-submission">
+	    Require all granted
+	  </LocationMatch>
+|3,0,8,1,3,0,1772557822,"  <LocationMatch \"^/review-submission\">","    Require all granted","  </LocationMatch>"
+"9	LINE	0
+	  <LocationMatch "^/review-submission">
+	    Require all granted
+	  </LocationMatch>
+|3,0,9,1,3,0,1772557798,"  <LocationMatch \"^/review-submission\">","    Require all granted","  </LocationMatch>"
+""-	CHAR	0
+	n
+|3,1,36,0,1,0,1773211507,"n"
 
 # File marks:
-'0  3  0  ~/.vimrc
-|4,48,3,0,1772105685,"~/.vimrc"
-'1  9  0  ~/.bash_profile
-|4,49,9,0,1772105622,"~/.bash_profile"
-'2  10  4  ~/.bash_profile
-|4,50,10,4,1772105223,"~/.bash_profile"
-'3  10  4  ~/.bash_profile
-|4,51,10,4,1772105223,"~/.bash_profile"
-'4  27  0  ~/.bashrc
-|4,52,27,0,1772105147,"~/.bashrc"
-'5  6  0  ~/.bash_profile
-|4,53,6,0,1772099847,"~/.bash_profile"
-'6  6  0  ~/.bash_profile
-|4,54,6,0,1772099847,"~/.bash_profile"
-'7  6  0  ~/.bash_profile
-|4,55,6,0,1772099847,"~/.bash_profile"
-'8  6  0  ~/.bash_profile
-|4,56,6,0,1772099847,"~/.bash_profile"
-'9  1  0  ~/.bash_profile
-|4,57,1,0,1772099712,"~/.bash_profile"
+'0  1  0  /local/ref-app/.editorconfig
+|4,48,1,0,1773762470,"/local/ref-app/.editorconfig"
+'1  5  57  /tmp/crontab.uDEMpV
+|4,49,5,57,1773211516,"/tmp/crontab.uDEMpV"
+'2  95  0  /local/ref-app/.env
+|4,50,95,0,1773162087,"/local/ref-app/.env"
+'3  94  12  /local/ref-app/.env
+|4,51,94,12,1773161637,"/local/ref-app/.env"
+'4  94  12  /local/ref-app/.env
+|4,52,94,12,1773161637,"/local/ref-app/.env"
+'5  64  0  ~/.bash_profile
+|4,53,64,0,1773124834,"~/.bash_profile"
+'6  83  0  /local/ref-app/.env
+|4,54,83,0,1773096992,"/local/ref-app/.env"
+'7  83  0  /local/ref-app/.env
+|4,55,83,0,1773096992,"/local/ref-app/.env"
+'8  83  0  /local/ref-app/.env
+|4,56,83,0,1773096992,"/local/ref-app/.env"
+'9  83  0  /local/ref-app/.env
+|4,57,83,0,1773096992,"/local/ref-app/.env"
 
 # Jumplist (newest first):
--'  3  0  ~/.vimrc
-|4,39,3,0,1772105685,"~/.vimrc"
--'  1  0  ~/.vimrc
-|4,39,1,0,1772105676,"~/.vimrc"
+-'  1  0  /local/ref-app/.editorconfig
+|4,39,1,0,1773762470,"/local/ref-app/.editorconfig"
+-'  5  57  /tmp/crontab.uDEMpV
+|4,39,5,57,1773211516,"/tmp/crontab.uDEMpV"
+-'  5  57  /tmp/crontab.uDEMpV
+|4,39,5,57,1773211516,"/tmp/crontab.uDEMpV"
+-'  1  0  /tmp/crontab.uDEMpV
+|4,39,1,0,1773211463,"/tmp/crontab.uDEMpV"
+-'  1  0  /tmp/crontab.uDEMpV
+|4,39,1,0,1773211463,"/tmp/crontab.uDEMpV"
+-'  95  0  /local/ref-app/.env
+|4,39,95,0,1773162087,"/local/ref-app/.env"
+-'  95  0  /local/ref-app/.env
+|4,39,95,0,1773162087,"/local/ref-app/.env"
+-'  95  0  /local/ref-app/.env
+|4,39,95,0,1773162087,"/local/ref-app/.env"
+-'  95  0  /local/ref-app/.env
+|4,39,95,0,1773162087,"/local/ref-app/.env"
+-'  94  0  /local/ref-app/.env
+|4,39,94,0,1773162073,"/local/ref-app/.env"
+-'  94  0  /local/ref-app/.env
+|4,39,94,0,1773162073,"/local/ref-app/.env"
+-'  94  0  /local/ref-app/.env
+|4,39,94,0,1773162073,"/local/ref-app/.env"
+-'  94  0  /local/ref-app/.env
+|4,39,94,0,1773162073,"/local/ref-app/.env"
+-'  94  12  /local/ref-app/.env
+|4,39,94,12,1773161637,"/local/ref-app/.env"
+-'  94  12  /local/ref-app/.env
+|4,39,94,12,1773161637,"/local/ref-app/.env"
+-'  94  12  /local/ref-app/.env
+|4,39,94,12,1773161637,"/local/ref-app/.env"
+-'  94  12  /local/ref-app/.env
+|4,39,94,12,1773161637,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773161611,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773161611,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773161611,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773161611,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773161611,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773161611,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773161611,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773161611,"/local/ref-app/.env"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
+-'  64  0  ~/.bash_profile
+|4,39,64,0,1773124834,"~/.bash_profile"
 -'  9  0  ~/.bash_profile
-|4,39,9,0,1772105622,"~/.bash_profile"
+|4,39,9,0,1773124812,"~/.bash_profile"
 -'  9  0  ~/.bash_profile
-|4,39,9,0,1772105622,"~/.bash_profile"
+|4,39,9,0,1773124812,"~/.bash_profile"
 -'  9  0  ~/.bash_profile
-|4,39,9,0,1772105622,"~/.bash_profile"
+|4,39,9,0,1773124812,"~/.bash_profile"
 -'  9  0  ~/.bash_profile
-|4,39,9,0,1772105622,"~/.bash_profile"
--'  10  0  ~/.bash_profile
-|4,39,10,0,1772105620,"~/.bash_profile"
--'  10  0  ~/.bash_profile
-|4,39,10,0,1772105620,"~/.bash_profile"
--'  10  0  ~/.bash_profile
-|4,39,10,0,1772105620,"~/.bash_profile"
--'  10  0  ~/.bash_profile
-|4,39,10,0,1772105620,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
--'  10  4  ~/.bash_profile
-|4,39,10,4,1772105223,"~/.bash_profile"
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  9  0  ~/.bash_profile
+|4,39,9,0,1773124812,"~/.bash_profile"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  83  0  /local/ref-app/.env
+|4,39,83,0,1773096992,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  16  0  /local/ref-app/.env
+|4,39,16,0,1773096988,"/local/ref-app/.env"
+-'  24  0  /local/ref-app/.env
+|4,39,24,0,1773096984,"/local/ref-app/.env"
+-'  24  0  /local/ref-app/.env
+|4,39,24,0,1773096984,"/local/ref-app/.env"
+-'  24  0  /local/ref-app/.env
+|4,39,24,0,1773096984,"/local/ref-app/.env"
 
 # History of marks within files (newest to oldest):
 
-> ~/.vimrc
-	*	1772105681	0
-	"	3	0
+> /local/ref-app/.editorconfig
+	*	1773762465	0
+	"	1	0
+
+> /tmp/crontab.uDEMpV
+	*	1773211508	0
+	"	5	57
+	.	5	57
+	+	5	14
+	+	5	57
+
+> /local/ref-app/.env
+	*	1773162085	0
+	"	95	0
+	^	95	0
+	.	95	0
+	+	6	0
+	+	5	26
+	+	23	15
+	+	24	15
+	+	75	58
+	+	74	37
+	+	5	0
+	+	6	0
+	+	94	12
+	+	95	0
 
 > ~/.bash_profile
-	*	1772105621	0
-	"	9	0
-	^	5	29
-	.	4	0
+	*	1773124833	0
+	"	64	0
+	^	64	0
+	.	64	0
 	+	8	11
 	+	4	0
 	+	5	29
 	+	4	0
+	+	63	57
+	+	64	0
+
+> /tmp/crontab.GVf7eb
+	*	1773096969	0
+	"	3	16
+	^	3	17
+	.	5	0
+	+	5	0
+
+> /local/apache2/etc/httpd.conf
+	*	1772559804	0
+	"	102	30
+	^	102	31
+	.	102	0
+	+	111	14
+	+	111	0
+	+	88	18
+	+	88	0
+	+	87	0
+	+	84	0
+	+	88	36
+	+	88	0
+	+	76	0
+	+	68	21
+	+	71	17
+	+	88	2
+	+	88	16
+	+	111	0
+	+	87	0
+	+	88	0
+	+	88	3
+	+	88	14
+	+	88	15
+	+	88	17
+	+	88	3
+	+	88	24
+	+	88	22
+	+	88	4
+	+	88	3
+	+	88	5
+	+	88	4
+	+	88	5
+	+	88	2
+	+	88	14
+	+	88	0
+	+	88	4
+	+	88	5
+	+	88	2
+	+	88	0
+	+	88	20
+	+	88	4
+	+	88	17
+	+	88	0
+	+	88	4
+	+	88	0
+	+	88	11
+	+	88	12
+	+	88	0
+	+	88	15
+	+	88	16
+	+	88	11
+	+	88	12
+	+	88	13
+	+	88	41
+	+	88	13
+	+	88	0
+	+	88	22
+	+	88	37
+	+	88	22
+	+	88	0
+	+	88	44
+	+	88	15
+	+	88	0
+	+	88	15
+	+	88	0
+	+	88	25
+	+	88	113
+	+	88	22
+	+	110	15
+	+	87	0
+	+	93	0
+	+	102	0
+
+> /local/apache2/etc/conf.d/php82-uol.conf
+	*	1772113407	0
+	"	1	0
+
+> /tmp/crontab.fHC3SE
+	*	1772111101	0
+	"	1	9
+
+> /tmp/crontab.sb2nPV
+	*	1772110610	0
+	"	1	0
+
+> /local/software/redis/redis-full.conf
+	*	1772110262	0
+	"	5	24
+	^	5	25
+	.	5	12
+	+	3	24
+	+	4	12
+	+	5	12
+
+> /local/software/redis/start_redis.sh
+	*	1772110093	0
+	"	1	0
+	^	1	1
+	.	1	0
+	+	1	31
+	+	1	0
+
+> /local/software/redis/redis.conf
+	*	1772109992	0
+	"	413	5
+
+> /tmp/crontab.HJFzko
+	*	1772109419	0
+	"	3	82
+	^	3	83
+	.	3	82
+	+	1	138
+	+	1	7
+	+	4	152
+	+	2	43
+	+	3	82
+
+> ~/.exports
+	*	1772108625	0
+	"	40	35
+	^	40	36
+	.	40	35
+	+	38	99
+	+	38	0
+	+	40	35
+
+> /local/backup/260226_opm.sql
+	*	1772107103	0
+	"	1	39
+	^	4	36
+	.	4	35
+	+	4	35
+
+> ~/.vimrc
+	*	1772105760	0
+	"	7	0
 
 > ~/.bashrc
 	*	1772105145	0
