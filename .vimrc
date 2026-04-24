@@ -1,6 +1,7 @@
 execute pathogen#infect()
-" Use the Solarized Dark theme
-" set background=ligth
+" Use the Solarized Light theme
+syntax enable
+set background=dark
 colorscheme solarized
 let g:solarized_termtrans=1
 
@@ -44,14 +45,21 @@ set secure
 " Enable line numbers
 set number
 " Enable syntax highlighting
-set autoindent
 syntax on
 " Highlight current line
 set cursorline
+" wrap lines properly
+set wrap
+set linebreak
+
 " Make tabs as wide as two spaces
+filetype plugin indent on
+" show existing tab with 4 spaces width
+set tabstop=4
+" when indenting with '>', use 4 spaces width
+set shiftwidth=4
+" On pressing tab, insert 4 spaces
 set expandtab
-set tabstop=2
-set sw=2
 " Show “invisible” characters
 set lcs=tab:▸\ ,trail:·,eol:¬,nbsp:_
 set list
@@ -102,10 +110,35 @@ noremap <leader>W :w !sudo tee % > /dev/null<CR>
 " Automatic commands
 if has("autocmd")
 	" Enable file type detection
-	filetype plugin indent on
+	filetype on
 	" Treat .json files as .js
 	autocmd BufNewFile,BufRead *.json setfiletype json syntax=javascript
-	autocmd BufNewFile,BufRead *.js setfiletype json syntax=javascript
 	" Treat .md files as Markdown
 	autocmd BufNewFile,BufRead *.md setlocal filetype=markdown
+endif
+
+filetype plugin on
+filetype indent on
+
+" Lines added by the Vim-R-plugin command :RpluginConfig (2014-Sep-27 07:41):
+" Change the <LocalLeader> key:
+let maplocalleader = ","
+" Use Ctrl+Space to do omnicompletion:
+if has("gui_running")
+    inoremap <C-Space> <C-x><C-o>
+else
+    inoremap <Nul> <C-x><C-o>
+endif
+
+" Force Vim to use 256 colors if running in a capable terminal emulator:
+if &term =~ "xterm" || &term =~ "256" || $DISPLAY != "" || $HAS_256_COLORS == "yes"
+    set t_Co=256
+endif
+
+" proper syntax for text exported from firefox
+au! BufNewFile,BufRead *.txt set filetype=mediawiki
+
+" set guifont for gvim
+if has("gui_running")
+				set guifont=Monospace\ 10
 endif
